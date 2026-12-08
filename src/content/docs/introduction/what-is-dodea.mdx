@@ -1,0 +1,26 @@
+---
+title: ¿Qué es Dodea?
+description: Introducción al sistema de numeración semátnico de base doce.
+sidebar:
+    order: 1
+---
+
+import Dodea from '../../../components/dodea/core.astro'
+
+## Introducción
+
+Dodea es un sistema de numeración posicional de base doce diseñado para codificar la naturaleza matemática de los números en su propia representación gráfica.
+
+Su propósito es explorar una forma de representar, comprender y operar con los números.
+
+Utiliza doce símbolos fundamentales:
+
+<div style="font-size: 2rem; text-align: center; padding: 1.5rem;">
+  <Dodea value="0123456789AB" base={12} />
+</div>
+
+Cada posición representa una potencia de doce. Al completar doce unidades, se incremente la posición siguiente y comienza un nuevo ciclo.
+
+:::note[¿Por qué base doce?]
+La elección de la base 12 se fundamenta en sus propiedades de divisibilidad y en su capacidad para representar numerosas proporciones y fracciones de manera exacta y finita.
+:::

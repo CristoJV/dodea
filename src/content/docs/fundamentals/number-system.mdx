@@ -1,0 +1,39 @@
+---
+title: Sistema de numeración
+description: Fundamentos del sistema de numeración Dodea.
+sidebar:
+    order: 1
+---
+
+import Dodea from '../../../components/dodea/core.astro';
+
+Dodea es un sistema de numeración posicional de base doce cuyos símbolos no sólo representan cantidades, sino que también codifican propiedades matemáticas.
+
+
+## Tabla de símbolos
+
+| Referencia decimal | Símbolo Dodea | Descripción gráfica |
+| :---: | :---: | --- |
+| 0 | <Dodea value={0}/> | Círculo |
+| 1 | <Dodea value={1}/> | Raya |
+| 2 | <Dodea value={2}/> | Punto |
+| 3 | <Dodea value={3}/> | Triángulo ascendente |
+| 4 | <Dodea value={4}/> | Dos lazos con puntos |
+| 5 | <Dodea value={5}/> | Dos rayas |
+| 6 | <Dodea value={6}/> | Triángulo descendente con punto |
+| 7 | <Dodea value={7}/> | Tres rayas |
+| 8 | <Dodea value={8}/> | Tres lazos con puntos |
+| 9 | <Dodea value={9}/> | Dos triángulos superpuestos |
+| 10 | <Dodea value={10}/> | Dos rayas con un punto superior |
+| 11 | <Dodea value={11}/> | Cuadrado |
+
+## Semántica de la grafía
+| Grafo | Significado | Valores asociados |
+| --- | --- | --- |
+| Círculo | Cero y cierre del ciclo | 0 |
+| Punto | Divisibilidad entre 2 | 2, 4, 6, 8, 10 |
+| Triángulo | Divisibilidad entre 3 | 3, 6, 9 |
+| Rayas sin puntos | Coprimalidad con 12 | 1, 5, 7, 11 |
+
+
+<Dodea value="104" base={10}/>

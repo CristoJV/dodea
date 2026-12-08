@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Dodea Profesional';
+  src: url('../assets/fonts/dodea.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.dodea {
+  font-family: 'Dodea Profesional', monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  font-size: 1.35em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.dodea-symbol {
+    font-size: 2.5rem;
+    display: inline-block;
+    min-width: 1.5em;
+    text-align: center;
+}
+
+.dodea-alphabet {
+    font-size: clamp(1.25rem, 3.5vw, 3.5rem);
+    letter-spacing: 0.08em;
+    color: var(--sl-color-accent-high);
+}/* Mathematical families */
+
+.dodea-families {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-block: 2rem;
+}
+
+.dodea-families > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+}
+
+.dodea-family {
+    font-size: 3rem;
+    letter-spacing: 0.08em;
+}
+
+.dodea-families p {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+    text-align: center;
+}

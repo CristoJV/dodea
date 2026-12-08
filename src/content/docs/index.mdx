@@ -1,0 +1,88 @@
+---
+title: Dodea
+description: Un sistema de numeración de base doce cuya escritura codifica propiedades matemáticas.
+template: splash
+hero:
+  title: Dodea
+  tagline: Una nueva forma de escribir y comprender los números.
+  actions:
+    - text: Descubre Dodea
+      link: /dodea/introduction/what-is-dodea/
+      icon: right-arrow
+      variant: primary
+    - text: Fundamentos matemáticos
+      link: /dodea/fundamentals/number-system/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Dodea from '../../components/dodea/core.astro';
+
+<div style="text-align: center;">
+  <Dodea value="0123456789AB" base={12} class="dodea-alphabet" />
+</div>
+
+## Los números también tienen significado visual
+
+Dodea es un sistema de numeración posicional de base doce
+diseñado para integrar las propiedades matemáticas de los
+números en su propia representación gráfica. Cada símbolo representa una cantidad y, al mismo tiempo,
+proporciona información sobre su naturaleza matemática.
+
+## Los pilares de Dodea
+
+<CardGrid stagger>
+  <Card title="Base doce" icon="setting">
+    Un sistema construido sobre las propiedades matemáticas
+    del doce y su riqueza de divisores: 2, 3, 4 y 6.
+  </Card>
+
+  <Card title="Semántica visual" icon="pencil">
+    Una escritura en la que los puntos, las rayas y las
+    figuras geométricas codifican propiedades matemáticas.
+  </Card>
+
+  <Card title="Pensamiento cíclico" icon="refresh">
+    Una forma de comprender las cantidades mediante ciclos,
+    agrupaciones y patrones recurrentes.
+  </Card>
+
+  <Card title="Intuición matemática" icon="open-book">
+    Una búsqueda de nuevas formas de aprender, reconocer
+    patrones y razonar matemáticamente.
+  </Card>
+
+  <Card title="Lenguaje numérico" icon="comment">
+    Una nomenclatura que aspira a reflejar las propiedades
+    y relaciones matemáticas de los números.
+  </Card>
+
+  <Card title="Independencia decimal" icon="rocket">
+    Un sistema concebido para pensar directamente en base
+    doce, sin depender de conversiones constantes.
+  </Card>
+</CardGrid>
+
+## Una representación diferente
+
+En Dodea, las relaciones matemáticas también se expresan
+mediante relaciones gráficas.
+
+<div class="dodea-families">
+  <div>
+    <Dodea value="248" base={12} class="dodea-family" />
+    <p>Potencias de dos</p>
+  </div>
+
+  <div>
+    <Dodea value="369" base={12} class="dodea-family" />
+    <p>Múltiplos de tres</p>
+  </div>
+
+  <div>
+    <Dodea value="157B" base={12} class="dodea-family" />
+    <p>Coprimos con doce</p>
+  </div>
+</div>
+
+[Explora el sistema de numeración →](/dodea/fundamentals/number-system/)

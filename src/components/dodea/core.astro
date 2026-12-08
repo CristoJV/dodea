@@ -1,0 +1,55 @@
+---
+import '../../styles/dodea.css';
+
+interface Props {
+  value: number | bigint | string;
+  base?: 10 | 12;
+  class?: string;
+}
+
+const {
+  value,
+  base = 10,
+  class: className,
+} = Astro.props;
+
+if (base !== 10 && base !== 12) {
+  throw new Error('Base must be 10 or 12.');
+}
+
+if (
+  typeof value === 'number' &&
+  (!Number.isSafeInteger(value) || value < 0)
+) {
+  throw new Error('Use a non-negative safe integer or bigint.');
+}
+
+const raw = String(value).trim().toUpperCase();
+
+const pattern = base === 10
+  ? /^[0-9]+$/
+  : /^[0-9AB]+$/;
+
+if (!pattern.test(raw)) {
+  throw new Error(`Invalid Dodea value: ${raw}`);
+}
+
+const digits = base === 10
+  ? BigInt(raw).toString(12).toUpperCase()
+  : raw;
+
+const decimal = [...digits].reduce(
+  (result, digit) => result * 12n + BigInt(parseInt(digit, 12)),
+  0n
+);
+
+const label = `${decimal.toString()} en decimal, escrito en Dodea`;
+---
+
+<span
+  class:list={['dodea', className]}
+  role="img"
+  aria-label={label}
+>
+  {digits}
+</span>
