@@ -22,6 +22,7 @@
 \usepackage[a4paper,top=16mm,bottom=17mm,left=18mm,right=18mm]{geometry}
 \usepackage{multicol,titlesec}
 \usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
 
 % Compact, two-column research-note layout.
 \setlength{\columnsep}{6mm}
@@ -80,12 +81,14 @@
 % Replace the placeholder author and affiliation before submission.
 \newcommand{\paperauthor}{Cristo JV}
 \newcommand{\paperaffiliation}{Dodea Project --- Independent Research}
-\newcommand{\papertitle}{Dodea: A Numeral System for People with Four Thumbs}
+\newcommand{\papertitle}{Dodea: Dozenal Design for Arithmetic Relief}
+\newcommand{\papersubtitle}{A Numeral System for People with Four Thumbs}
+
 \hypersetup{
-    pdftitle={\papertitle},
+    pdftitle={\papertitle: \papersubtitle},
     pdfauthor={\paperauthor},
-    pdfsubject={Duodecimal numeral notation},
-    pdfkeywords={duodecimal, numeral systems, divisibility, numerical cognition}
+    pdfsubject={Duodecimal notation and arithmetic relief},
+    pdfkeywords={duodecimal, numeral systems, divisibility, arithmetic relief, numerical cognition}
 }
 
 % ============================================================
@@ -104,14 +107,12 @@
 
     \vspace{4pt}
 
-    {\large
-        On Arithmetic Relief and the Virtues of Counting to Twelve
-    \par}
+    {\large \papersubtitle\par}
 
     \vspace{8pt}
 
     {\normalsize
-        \paperauthor\textsuperscript{1,*}
+        \paperauthor\textsuperscript{1}
     \par}
 
     \vspace{2pt}
@@ -125,61 +126,61 @@
     {\small December 9, 2026\par}
 
 \end{center}
-
-% Corresponding author email.
-\begingroup
-    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
-    \footnotetext[1]{%
-        \href{mailto:author@example.org}
-        {\nolinkurl{author@example.org}}%
-    }
-\endgroup
 % ------------------------------------------------------------
 % ABSTRACT AND KEYWORDS
 % ------------------------------------------------------------
 
 \begin{abstract}
-\noindent Dodea is a positional base-twelve numeral system whose digit shapes and
-names encode divisibility properties. By exploiting the cycles of the radix, the
-notation makes arithmetic regularities explicit and is intended to facilitate
-recognition and memorization. These potential cognitive benefits remain a design
-hypothesis rather than an experimentally established result. No anatomical
-modifications are required.
+\noindent Dodea is a positional base-twelve numeral system whose digit
+shapes and names encode arithmetic properties. By exploiting the
+periodic structure of twelve, the notation makes arithmetic patterns
+explicit and aims to facilitate recognition and memorization.
+These potential cognitive benefits remain to be experimentally
+evaluated. No anatomical modifications are required.
 \end{abstract}
-\noindent{\small\textbf{Keywords:} duodecimal notation, divisibility, semantic numerals, numerical cognition.}
+\noindent
 
 % ------------------------------------------------------------
 % TWO-COLUMN BODY
 % ------------------------------------------------------------
 
 \begin{multicols}{2}
+\raggedcolumns
 
 % ------------------------------------------------------------
 % 1. IN SEARCH OF ARITHMETIC RELIEF
 % ------------------------------------------------------------
 
-\section{In Search of Arithmetic Relief}
+\section{Introduction}
 
-Consider counting by fives: $0,5,10,15,20,25,\ldots$. The final digit alternates
-between $0$ and $5$, offering a certain arithmetic relief. A full ten, half a ten,
-a full ten. Counting by twos likewise gives $0,2,4,6,8$, and back to the
-beginning. Ten serves its purpose well. Counting by threes, however, yields
+Consider counting by fives: $0,5,10,15,20,25,\ldots$.
+The final digit alternates between $0$ and $5$.
+A whole, a half, a whole. This predictable pattern offers
+a certain \textit{arithmetic relief}.
+Counting by twos produces a similar effect, whereas counting
+by threes requires ten steps to complete a cycle:
+
 \[
-0,3,6,9,1\mathbf{2},1\mathbf{5},1\mathbf{8},2\mathbf{1},2\mathbf{4},2\mathbf{7},3\mathbf{0}.
+0,3,6,9,1\mathbf{2},1\mathbf{5},1\mathbf{8},
+2\mathbf{1},2\mathbf{4},2\mathbf{7},3\mathbf{0}.
 \]
-All ten final digits appear before the cycle returns to zero. The cycle spans
-three decades, and before long the reader is adding digits to test divisibility.
+
+The cycle spans three decades, and before long the reader
+is adding digits to test divisibility.
 The pattern exists, but the relief is gone.
 
-Since $12=2^2\cdot3$, twelve has four nontrivial proper divisors, $2,3,4,6$,
-compared with $2,5$ for ten. In base twelve, counting by threes gives
-$0,3,6,9,10_{12}$, completing the cycle at the first change of place. While
-Babylonian sexagesimal notation already exploited a highly divisible radix,
-conventional duodecimal notation typically reuses decimal digits and introduces
-A and B to represent ten and eleven~\cite{dsa}.
-This makes bases difficult to distinguish visually and offers no systematic
-graphical cues to digit properties. Dodea instead introduces its own digit
-repertoire~\cite{dodea}.
+Twelve has four nontrivial proper divisors, $2,3,4,6$,
+compared with $2,5$ for ten.
+In base twelve, counting by threes completes a cycle
+in just four steps: $0,3,6,9,10_{12}$.
+Arithmetic patterns become more apparent through
+the structure of the base itself.
+
+While conventional duodecimal notation extends the decimal
+alphabet with two additional digits \cite{dsa},
+Dodea \cite{dodea} introduces a distinct set of symbols
+designed to express arithmetic properties directly
+and ease the transition to a new way of counting.
 
 % ------------------------------------------------------------
 % 2. THE DODEA ALPHABET
@@ -187,48 +188,55 @@ repertoire~\cite{dodea}.
 
 \section{The Dodea Alphabet}
 
-The twelve digits are listed by decimal value, glyph and name.
-\begin{center}
+Dodea consists of twelve digits, each with a distinct glyph
+and name. Their cyclic arrangement is illustrated
+in Figure~\ref{fig:dodea-wheel}.
 
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.3}
+% \begin{center}
 
-\begin{tabular}{@{}rcl rcl@{}}
-    \toprule
-    Dec. & Glyph & Name & Dec. & Glyph & Name \\
-    \midrule
+% \setlength{\tabcolsep}{3pt}
+% \renewcommand{\arraystretch}{1.3}
 
-    0 & \dodeaglyph[1.3]{00} & Zoro &
-    6 & \dodeaglyph[1.3]{06} & Mirodo \\
+% \begin{tabular}{@{}rcl rcl@{}}
+%     \toprule
+%     Dec. & Glyph & Name & Dec. & Glyph & Name \\
+%     \midrule
 
-    1 & \dodeaglyph[1.3]{01} & Aruki &
-    7 & \dodeaglyph[1.3]{07} & Kokiri \\
+%     0 & \dodeaglyph[1.3]{00} & Zoro &
+%     6 & \dodeaglyph[1.3]{06} & Mirodo \\
 
-    2 & \dodeaglyph[1.3]{02} & Do &
-    8 & \dodeaglyph[1.3]{08} & Otoro \\
+%     1 & \dodeaglyph[1.3]{01} & Aruki &
+%     7 & \dodeaglyph[1.3]{07} & Kokiri \\
 
-    3 & \dodeaglyph[1.3]{03} & Amari &
-    9 & \dodeaglyph[1.3]{09} & Morami \\
+%     2 & \dodeaglyph[1.3]{02} & Do &
+%     8 & \dodeaglyph[1.3]{08} & Otoro \\
 
-    4 & \dodeaglyph[1.3]{04} & Taro &
-    10 & \dodeaglyph[1.3]{10} & Kando \\
+%     3 & \dodeaglyph[1.3]{03} & Amari &
+%     9 & \dodeaglyph[1.3]{09} & Morami \\
 
-    5 & \dodeaglyph[1.3]{05} & Kaki &
-    11 & \dodeaglyph[1.3]{11} & Ekari \\
+%     4 & \dodeaglyph[1.3]{04} & Taro &
+%     10 & \dodeaglyph[1.3]{10} & Kando \\
 
-    \bottomrule
-\end{tabular}
+%     5 & \dodeaglyph[1.3]{05} & Kaki &
+%     11 & \dodeaglyph[1.3]{11} & Ekari \\
 
-\end{center}
+%     \bottomrule
+% \end{tabular}
+
+% \end{center}
+
 % ------------------------------------------------------------
 % 3. GLYPH SEMANTICS
 % ------------------------------------------------------------
 
 \section{Glyph Semantics}
 
-The geometry of each digit encodes arithmetic properties.
-Four fundamental graphical motifs establish the semantic
-structure of the numeral system.
+Dodea glyphs are constructed from four fundamental graphical
+motifs that encode arithmetic properties.
+
+These motifs can be combined within a single glyph.
+For instance, a triangle containing a dot indicates
+divisibility by both two and three, and therefore by six.
 
 \begin{center}
 \small
@@ -245,26 +253,30 @@ structure of the numeral system.
     \dodeaglyph{01} & Coprimality with 12 & 1, 5, 7, 11 \\
     \bottomrule
 \end{tabular}
-
 \end{center}
-
-The circle represents zero and the closure of the cycle.
-Dots indicate divisibility by two, triangles indicate
-divisibility by three, and strokes without dots identify
-digits coprime to twelve.
-
-These graphical motifs can coexist within a single glyph,
-allowing multiple arithmetic properties to be encoded
-simultaneously.
 
 % ------------------------------------------------------------
 % 4. NAME GRAMMAR
 % ------------------------------------------------------------
 
-\section{Name Grammar}
+\section{Name Semantics}
 
-The final vowel marks parity, while consonants serve as mnemonic cues for
-arithmetic properties of nonzero digits.
+Digit names follow a systematic phonetic structure.
+The final vowel indicates parity, while consonants
+encode additional arithmetic properties.
+
+\begin{center}
+    \includegraphics[width=0.85\columnwidth]{../src/assets/images/dodea.png}
+    \captionof{figure}{The twelve Dodea digits and their names
+arranged in a complete arithmetic cycle.}
+    \label{fig:dodea-wheel}
+\end{center}
+
+For instance, in \textit{Mirodo}, the consonant
+\textit{m} indicates divisibility by three, while
+the final \textit{o} indicates evenness.
+Remembering a name is remembering a property.
+
 \begin{center}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lll@{}}
@@ -280,24 +292,24 @@ arithmetic properties of nonzero digits.
     \bottomrule
 \end{tabular}
 \end{center}
-Thus, \textit{Mirodo} denotes a multiple of six: \textit{m} indicates divisibility
-by three, and final \textit{o} indicates evenness. Remembering a name is
-remembering a property.
 
 % ------------------------------------------------------------
 % 5. A WORLD ALREADY COUNTING BY TWELVE
 % ------------------------------------------------------------
 
-\section{A World Already Counting by Twelve}
+\section{Future Directions}
 
-A day contains 24 hours, an hour 60 minutes and a full turn 360 degrees. All are
-multiples of twelve. Duodecimal notation offers a common radix for their
-subdivisions, without changing the conventional units. Its cognitive advantages
-require experimental evaluation.
+Timekeeping and angular measurement already rely on
+multiples of twelve. Dodea offers a common numerical
+framework for these domains without redefining their units.
 
-There is no need to wait for a second pair of thumbs to evolve. Anatomy is
-negotiable; modular arithmetic is not. What are you waiting for? Start counting
-again.
+Future research should evaluate its effects on learning,
+pattern recognition and mental arithmetic.
+
+There is no need to evolve a second pair of thumbs.
+Anatomy is negotiable; modular arithmetic is not.
+
+What are you waiting for? Start counting again.
 
 % ------------------------------------------------------------
 % REFERENCES
