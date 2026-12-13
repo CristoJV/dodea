@@ -1,0 +1,68 @@
+---
+import Dodea from './core.astro';
+
+const factors = Array.from({ length: 13 }, (_, value) => value);
+const label = Astro.currentLocale === 'en' ? 'Dodea multiplication table' : 'Tabla de multiplicar en Dodea';
+---
+
+<div class="table-scroll not-content" role="region" aria-label={label} tabindex="0">
+  <table aria-label={label}>
+    <thead>
+      <tr>
+        <td>×</td>
+        {factors.map((factor) => <th scope="col"><Dodea value={factor} /></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {factors.map((row) => (
+        <tr>
+          <th scope="row"><Dodea value={row} /></th>
+          {factors.map((column) => <td><Dodea value={row * column} /></td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    margin-block: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+  }
+
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+
+  table {
+    width: 100%;
+    border-spacing: 0;
+    text-align: center;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 0.5rem;
+    border-block-end: 1px solid var(--sl-color-gray-5);
+  }
+
+  thead,
+  tbody th {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-text-accent);
+  }
+
+  tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    border-inline-end: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+  }
+
+  tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+</style>

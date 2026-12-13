@@ -43,7 +43,9 @@ const decimal = [...digits].reduce(
   0n
 );
 
-const label = `${decimal.toString()} en decimal, escrito en Dodea`;
+const label = Astro.currentLocale === 'en'
+  ? `${decimal} in decimal, written in Dodea`
+  : `${decimal} en decimal, escrito en Dodea`;
 ---
 
 <span

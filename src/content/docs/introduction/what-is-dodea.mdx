@@ -1,11 +1,11 @@
 ---
 title: ¿Qué es Dodea?
-description: Introducción al sistema de numeración semátnico de base doce.
+description: Introducción al sistema de numeración semántico de base doce.
 sidebar:
     order: 1
 ---
 
-import Dodea from '../../../components/dodea/core.astro'
+import SymbolWheel from '../../../components/dodea/SymbolWheel.astro';
 
 ## Introducción
 
@@ -15,11 +15,9 @@ Su propósito es explorar una forma de representar, comprender y operar con los 
 
 Utiliza doce símbolos fundamentales:
 
-<div style="font-size: 2rem; text-align: center; padding: 1.5rem;">
-  <Dodea value="0123456789AB" base={12} />
-</div>
+<SymbolWheel />
 
-Cada posición representa una potencia de doce. Al completar doce unidades, se incremente la posición siguiente y comienza un nuevo ciclo.
+Cada posición representa una potencia de doce. Al completar doce unidades, se incrementa la posición siguiente y comienza un nuevo ciclo.
 
 :::note[¿Por qué base doce?]
 La elección de la base 12 se fundamenta en sus propiedades de divisibilidad y en su capacidad para representar numerosas proporciones y fracciones de manera exacta y finita.

@@ -1,0 +1,51 @@
+---
+title: Numeral system
+description: The foundations of the Dodea numeral system.
+sidebar:
+    order: 1
+---
+
+import Dodea from '../../../../components/dodea/core.astro';
+import SymbolWheel from '../../../../components/dodea/SymbolWheel.astro';
+
+Dodea is a base-twelve positional numeral system. Its symbols represent quantities and encode mathematical properties.
+
+## Symbol table
+
+<SymbolWheel />
+
+| Decimal value | Dodea symbol | Shape | Name |
+| :---: | :---: | --- | --- |
+| 0 | <Dodea value={0}/> | Circle | Zoro |
+| 1 | <Dodea value={1}/> | Stroke | Aruki |
+| 2 | <Dodea value={2}/> | Dot | Do |
+| 3 | <Dodea value={3}/> | Right-pointing triangle | Amari |
+| 4 | <Dodea value={4}/> | Two loops with dots | Taro |
+| 5 | <Dodea value={5}/> | Two strokes | Kaki |
+| 6 | <Dodea value={6}/> | Downward-pointing triangle with a dot | Mirodo |
+| 7 | <Dodea value={7}/> | Three strokes | Kokiri |
+| 8 | <Dodea value={8}/> | Three loops with dots | Otoro |
+| 9 | <Dodea value={9}/> | Left-pointing triangle with a horizontal dividing line | Morami |
+| 10 | <Dodea value={10}/> | Two strokes with a dot above | Kando |
+| 11 | <Dodea value={11}/> | Square | Ekari |
+
+## What the shapes mean
+
+| Shape | Meaning | Associated values |
+| --- | --- | --- |
+| Circle | Zero and completion of the cycle | 0 |
+| Dot | Divisibility by 2 | 2, 4, 6, 8, 10 |
+| Triangle | Divisibility by 3 | 3, 6, 9 |
+| Strokes without dots | Coprimality with 12 | 1, 5, 7, 11 |
+
+## How the names encode properties
+
+| Marker | Rule | Feature | Mathematical property | Digits |
+| --- | --- | --- | --- | --- |
+| O | Final vowel | Contains a dot | Even | 0, 2, 4, 6, 8, 10 |
+| I | Final vowel | No dot | Odd | 1, 5, 7, 9, 11 |
+| M | Present in the name | Triangle | Divisibility by 3 | 3, 6, 9 |
+| D | Present in the name | Isolated dot | Remainder of 2 when divided by 4 | 2, 6, 10 |
+| T | Present in the name | Grouped dots | Divisibility by 4 | 4, 8 |
+| K | Present in the name | Strokes | Coprime with 12 if the name ends in i | 1, 5, 7, 10, 11 |
+| Z | Present in the name | Circle | Zero, divisible by every nonzero integer | 0 |

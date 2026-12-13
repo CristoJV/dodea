@@ -1,0 +1,168 @@
+---
+import Dodea from './core.astro';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const defaultLabel = Astro.currentLocale === 'en' ? 'Dodea symbol wheel' : 'Rueda de símbolos Dodea';
+const { label = defaultLabel, class: className } = Astro.props;
+const symbols = [
+  ['Zoro', 'zero'],
+  ['Aruki', 'coprime'],
+  ['Do', 'yellow'],
+  ['Amari', 'triangle'],
+  ['Taro', 'power-of-two'],
+  ['Kaki', 'coprime'],
+  ['Mirodo', 'yellow'],
+  ['Kokiri', 'coprime'],
+  ['Otoro', 'power-of-two'],
+  ['Morami', 'triangle'],
+  ['Kando', 'yellow'],
+  ['Ekari', 'coprime'],
+] as const;
+
+const step = (2 * Math.PI) / symbols.length;
+const halfSector = step / 2 - Math.PI / 180;
+
+function pointAt(radius: number, angle: number) {
+  return {
+    x: `${50 + radius * Math.cos(angle)}%`,
+    y: `${50 + radius * Math.sin(angle)}%`,
+  };
+}
+
+const sectors = symbols.map(([name, family], value) => {
+  const angle = value * step - Math.PI / 2;
+  const start = angle - halfSector;
+  const end = angle + halfSector;
+  const outline = [pointAt(16, start), pointAt(54, start), pointAt(54, end), pointAt(16, end)];
+  const clip = `polygon(${outline.map(({ x, y }) => `${x} ${y}`).join(', ')})`;
+
+  return { name, family, value, clip, position: pointAt(35, angle) };
+});
+---
+
+<ul class:list={['wheel', className]} role="list" aria-label={label}>
+  {sectors.map(({ name, family, value, clip, position }) => (
+    <li
+      class="sector"
+      data-family={family}
+      tabindex="0"
+      style={{ '--clip': clip, '--x': position.x, '--y': position.y }}
+    >
+      <span class="slice" aria-hidden="true"></span>
+      <span class="hit-area" aria-hidden="true"></span>
+      <span class="caption">
+        <span class="symbol"><Dodea value={value} /></span>
+        <span class="name">{name}</span>
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .wheel {
+    --wheel-surface: var(--sl-color-gray-6, #eff0f6);
+    --wheel-easing: 260ms cubic-bezier(0.2, 0.75, 0.3, 1);
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: min(91%, 32rem);
+    aspect-ratio: 1;
+    margin: 2rem auto;
+    padding: 0;
+    list-style: none;
+    color: var(--sl-color-white, #191629);
+  }
+
+  .wheel::before {
+    content: '';
+    position: absolute;
+    inset: 36.5%;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 50%;
+  }
+
+  .sector {
+    --tint: 36%;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  [data-family='zero'] { --tone: #7a869c; }
+  [data-family='coprime'] { --tone: #7960d1; }
+  [data-family='power-of-two'] { --tone: #149f8a; }
+  [data-family='triangle'] { --tone: #d2645b; }
+  [data-family='yellow'] { --tone: #eabc31; }
+
+  .slice,
+  .hit-area {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    clip-path: var(--clip);
+  }
+
+  .slice {
+    scale: var(--slice-scale, 1);
+    background-color: color-mix(in srgb, var(--tone) var(--tint), var(--wheel-surface));
+    transition: scale var(--wheel-easing), background-color var(--wheel-easing);
+  }
+
+  .hit-area {
+    pointer-events: auto;
+  }
+
+  .caption {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    translate: -50% -50%;
+    display: grid;
+    justify-items: center;
+    gap: 1cqi;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .symbol {
+    display: grid;
+    font-size: 7cqi;
+    scale: var(--symbol-scale, 1);
+  }
+
+  .name {
+    font-size: 3.4cqi;
+    font-weight: 600;
+    scale: var(--name-scale, 1);
+  }
+
+  .symbol,
+  .name {
+    transition: scale var(--wheel-easing);
+  }
+
+  .sector:is(:hover, :focus-visible) {
+    --slice-scale: 1.07;
+    --symbol-scale: 1.18;
+    --name-scale: 1.1;
+    --tint: 54%;
+    outline: none;
+  }
+
+  @media (hover: none) {
+    .hit-area {
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wheel {
+      --wheel-easing: 0ms;
+    }
+  }
+</style>

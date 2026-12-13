@@ -1,0 +1,77 @@
+---
+title: Dodea
+description: A base-twelve numeral system whose symbols encode mathematical properties.
+template: splash
+hero:
+  title: Dodea
+  tagline: A new way to write and understand numbers.
+  actions:
+    - text: Discover Dodea
+      link: /dodea/en/introduction/what-is-dodea/
+      icon: right-arrow
+      variant: primary
+    - text: Mathematical foundations
+      link: /dodea/en/fundamentals/number-system/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Dodea from '../../../components/dodea/core.astro';
+import SymbolWheel from '../../../components/dodea/SymbolWheel.astro';
+
+<SymbolWheel />
+
+## Numbers have visual meaning
+
+Dodea is a base-twelve positional numeral system that represents mathematical properties in the way numbers are written. Each symbol represents a quantity and tells you something about its mathematical properties.
+
+## The principles behind Dodea
+
+<CardGrid stagger>
+  <Card title="Base twelve" icon="setting">
+    A system built on the mathematical properties of twelve and its many divisors: 2, 3, 4 and 6.
+  </Card>
+
+  <Card title="Visual meaning" icon="pencil">
+    A notation in which dots, strokes and geometric shapes encode arithmetic properties.
+  </Card>
+
+  <Card title="Cyclic thinking" icon="refresh">
+    A way to understand quantities through cycles, groups and recurring patterns.
+  </Card>
+
+  <Card title="Mathematical intuition" icon="open-book">
+    An exploration of new ways to learn, recognize patterns and reason about numbers.
+  </Card>
+
+  <Card title="Number names" icon="comment">
+    A naming system designed to reflect the properties and relationships of numbers.
+  </Card>
+
+  <Card title="Thinking in base twelve" icon="rocket">
+    A system designed for reasoning directly in base twelve without repeated conversions to decimal.
+  </Card>
+</CardGrid>
+
+## A different representation
+
+In Dodea, mathematical relationships are also expressed through visual similarities.
+
+<div class="dodea-families">
+  <div>
+    <Dodea value="248" base={12} class="dodea-family" />
+    <p>Powers of two</p>
+  </div>
+
+  <div>
+    <Dodea value="369" base={12} class="dodea-family" />
+    <p>Multiples of three</p>
+  </div>
+
+  <div>
+    <Dodea value="157B" base={12} class="dodea-family" />
+    <p>Coprime with twelve</p>
+  </div>
+</div>
+
+[Explore the numeral system →](/dodea/en/fundamentals/number-system/)

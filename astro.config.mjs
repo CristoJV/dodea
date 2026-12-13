@@ -14,12 +14,14 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Introducción',
+					translations: { en: 'Introduction' },
 					items: [
 						{ autogenerate: {directory: 'introduction'}}
 					],
 				},
 				{
 					label: 'Fundamentos',
+					translations: { en: 'Fundamentals' },
 					items: [
 						{ autogenerate: {directory: 'fundamentals'}}
 					]
@@ -29,6 +31,10 @@ export default defineConfig({
 				root: {
 					label: 'Español',
 					lang: 'es',
+				},
+				en: {
+					label: 'English',
+					lang: 'en',
 				}
 			},
 			customCss: ['./src/styles/dodea.css']

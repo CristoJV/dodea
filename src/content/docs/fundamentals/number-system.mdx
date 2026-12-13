@@ -6,26 +6,27 @@ sidebar:
 ---
 
 import Dodea from '../../../components/dodea/core.astro';
+import SymbolWheel from '../../../components/dodea/SymbolWheel.astro';
 
 Dodea es un sistema de numeración posicional de base doce cuyos símbolos no sólo representan cantidades, sino que también codifican propiedades matemáticas.
 
 
 ## Tabla de símbolos
 
-Zoro · Aruki · Do · Amari · Taro · Kaki · Mirodo · Kokiri · Otoro · Morami · Kando · Ekari
+<SymbolWheel />
 
 | Referencia decimal | Símbolo Dodea | Descripción gráfica | Nombre |
 | :---: | :---: | --- | --- |
 | 0 | <Dodea value={0}/> | Círculo | Zoro |
 | 1 | <Dodea value={1}/> | Raya | Aruki |
 | 2 | <Dodea value={2}/> | Punto | Do |
-| 3 | <Dodea value={3}/> | Triángulo ascendente | Amari |
+| 3 | <Dodea value={3}/> | Triángulo con el vértice a la derecha | Amari |
 | 4 | <Dodea value={4}/> | Dos lazos con puntos | Taro |
 | 5 | <Dodea value={5}/> | Dos rayas | Kaki |
 | 6 | <Dodea value={6}/> | Triángulo descendente con punto | Mirodo |
 | 7 | <Dodea value={7}/> | Tres rayas | Kokiri |
 | 8 | <Dodea value={8}/> | Tres lazos con puntos | Otoro |
-| 9 | <Dodea value={9}/> | Dos triángulos superpuestos | Morami |
+| 9 | <Dodea value={9}/> | Triángulo con el vértice a la izquierda, dividido por una línea horizontal | Morami |
 | 10 | <Dodea value={10}/> | Dos rayas con un punto superior | Kando |
 | 11 | <Dodea value={11}/> | Cuadrado | Ekari |
 
