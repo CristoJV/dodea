@@ -1,6 +1,10 @@
 export const center = 96;
 export const orbitRadius = 64;
 
+export function orbitSymbols(base: number) {
+  return Array.from({ length: base }, (_, index) => index.toString(base).toUpperCase());
+}
+
 export function orbitPoint(index: number, segments: number, radius = orbitRadius) {
   const angle = 2 * Math.PI * index / segments - Math.PI / 2;
   return {
@@ -22,7 +26,15 @@ export function circularOrbit(segments: number, step: number) {
     points.push(orbitPoint(index, segments));
   }
 
-  const path = points.map(({ x, y }) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' L ');
+  const coordinates = points.map(({ x, y }) => [Number(x.toFixed(3)), Number(y.toFixed(3))] as const);
+  const path = coordinates.join(' L ');
   // A diameter is drawn once. The return leg would retrace the same line.
-  return { origin, count: points.length, path: `M ${path}${points.length > 2 ? ' Z' : ''}` };
+  const closed = points.length > 2;
+  if (closed) coordinates.push(coordinates[0]);
+  const length = coordinates.slice(1).reduce((total, [x, y], index) => {
+    const [previousX, previousY] = coordinates[index];
+    return total + Math.hypot(x - previousX, y - previousY);
+  }, 0);
+
+  return { origin, count: points.length, path: `M ${path}${closed ? ' Z' : ''}`, length: Math.ceil(length) };
 }

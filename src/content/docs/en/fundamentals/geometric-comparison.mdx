@@ -1,12 +1,21 @@
 ---
 title: Geometric comparison
-description: Compare the shapes formed by stepping around circles in base ten and base twelve.
+description: Explore how shapes reveal repeating final digits and arithmetic relief across number bases.
 sidebar:
     order: 3
 ---
 
 import OrbitComparison from '../../../../components/dodea/OrbitComparison.astro';
 
-Each shape is drawn by advancing the same number of positions around the circle until you return to the starting point. In base ten, a step of 2 forms a pentagon and a step of 5 draws a diameter. A step equal to the number of positions returns to the same point.
+## Geometry and arithmetic relief
+
+When you count by fives in base ten, `0, 5, 10, 15, 20, 25…`, the final digit alternates between `0` and `5`. Remembering two endings is enough to predict the next one. The Dodea paper calls that feeling of predictability **arithmetic relief**.
+
+The circle places the possible final digits around one turn. Each jump adds the chosen step, and each visited vertex is a final digit that repeats as you count.
+
+- **Base ten, step 5.** The two endings sit opposite each other and form a diameter. With a step of 3, the path visits all ten digits before the cycle closes.
+- **Base twelve, step 3.** The endings `0, 3, 6, 9` form a square. After four jumps, the final digit returns to `0`.
+
+When the step divides the base exactly, the circle splits into equal jumps and the number of endings is the base divided by the step. A shape with few vertices shows the small set of digits you need to keep in mind. Dodea explores how that regularity can help people recognize and remember numerical patterns.
 
 <OrbitComparison />

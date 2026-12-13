@@ -1,6 +1,7 @@
 ---
 import CircularOrbit from './CircularOrbit.astro';
 import Dodea from './core.astro';
+import { orbitSymbols } from './circular-orbit';
 
 const english = Astro.currentLocale === 'en';
 const stepLabel = english ? 'Step' : 'Paso';
@@ -14,14 +15,14 @@ const systems = [
   { segments: 12, title: english ? 'Duodecimal system' : 'Sistema duodecimal', color: '#168d83' },
 ] as const;
 
-function symbolsFor(segments: 10 | 12) {
-  return Array.from({ length: segments }, (_, index) => index.toString(segments).toUpperCase());
-}
+const galleryBase = 8;
+const bases = Array.from({ length: 19 }, (_, index) => index + 2);
+const galleryTitle = english ? 'All figures by base' : 'Todas las figuras por base';
 ---
 
 <div class="comparison">
   <label class="animation-toggle">
-    <input type="checkbox" checked />
+    <input type="checkbox" data-orbit-animation checked />
     {english ? 'Animate diagrams' : 'Animar figuras'}
   </label>
 
@@ -29,7 +30,7 @@ function symbolsFor(segments: 10 | 12) {
     <section class="base">
       <h2>{title}</h2>
       <div class="orbit-grid" role="group" aria-label={title} tabindex="0">
-        {symbolsFor(segments).map((_, index, symbols) => (
+        {orbitSymbols(segments).map((_, index, symbols) => (
           <CircularOrbit
             segments={segments}
             step={index + 1}
@@ -58,7 +59,7 @@ function symbolsFor(segments: 10 | 12) {
         <CircularOrbit
           segments={segments}
           color={color}
-          symbols={symbolsFor(segments)}
+          symbols={orbitSymbols(segments)}
           symbolClass={segments === 12 ? 'dodea' : undefined}
           controls
         >
@@ -67,9 +68,83 @@ function symbolsFor(segments: 10 | 12) {
       ))}
     </div>
   </section>
+
+  <section class="base" data-base-gallery data-segments-label={english ? 'segments' : 'segmentos'}>
+    <h2>{galleryTitle}</h2>
+    <label class="base-picker">
+      Base
+      <select>
+        {bases.map((base) => <option value={base} selected={base === galleryBase}>{base}</option>)}
+      </select>
+    </label>
+    <div class="orbit-grid" role="group" aria-label={galleryTitle} tabindex="0">
+      {orbitSymbols(galleryBase).map((_, index, symbols) => (
+        <CircularOrbit segments={galleryBase} step={index + 1} symbols={symbols}>
+          <Fragment slot="caption">
+            {stepLabel} <span data-gallery-digit>{(index + 1).toString(galleryBase).toUpperCase()}</span>
+          </Fragment>
+        </CircularOrbit>
+      ))}
+    </div>
+  </section>
 </div>
 
+<script>
+  import { orbitSymbols } from './circular-orbit';
+  import { updateOrbitPoints, updateOrbitTrack } from './circular-orbit-dom';
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const toggle of document.querySelectorAll<HTMLInputElement>('[data-orbit-animation]')) {
+    if (reducedMotion) toggle.checked = false;
+    toggle.dataset.motionReady = '';
+  }
+
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-base-gallery]')) {
+    const select = gallery.querySelector('select');
+    const grid = gallery.querySelector('.orbit-grid');
+    const sample = grid?.querySelector('step-orbit');
+    if (!select || !grid || !sample) continue;
+
+    const render = () => {
+      const base = Number(select.value);
+      if (!Number.isInteger(base) || base < 2 || base > 20) return;
+
+      const symbols = orbitSymbols(base);
+      const useDodea = base === 12;
+      const cards = symbols.map((_, index) => {
+        const step = index + 1;
+        const card = sample.cloneNode(true) as HTMLElement;
+        card.dataset.segments = String(base);
+        const digit = card.querySelector('[data-gallery-digit]');
+
+        if (digit) {
+          digit.textContent = step.toString(base).toUpperCase();
+          digit.classList.toggle('dodea', useDodea);
+          if (useDodea) {
+            digit.setAttribute('role', 'img');
+            digit.setAttribute('aria-label', String(step));
+          }
+        }
+
+        card.querySelector('svg')?.setAttribute('aria-label', `${base} ${gallery.dataset.segmentsLabel}`);
+        updateOrbitPoints(card, symbols, useDodea);
+        updateOrbitTrack(card, base, step);
+        return card;
+      });
+      grid.replaceChildren(...cards);
+    };
+
+    select.addEventListener('change', render);
+    if (select.selectedOptions[0]?.defaultSelected === false) render();
+  }
+</script>
+
 <style>
+  .comparison:has([data-motion-ready]:checked) {
+    --orbit-repetitions: infinite;
+  }
+
   .comparison:has(.animation-toggle input:not(:checked)) {
     --orbit-repetitions: 0;
   }
@@ -84,6 +159,21 @@ function symbolsFor(segments: 10 | 12) {
 
   .animation-toggle input {
     accent-color: var(--sl-color-accent);
+  }
+
+  .base-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    font-weight: 500;
+  }
+
+  .base-picker select {
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
   }
 
   .base {

@@ -53,43 +53,33 @@ const visited = english ? 'Vertices visited' : 'Vértices recorridos';
     <svg viewBox={`0 0 ${center * 2} ${center * 2}`} role="img" aria-label={title}>
       <desc>{visited} {orbit.count}/{segments}</desc>
       <circle class="guide" cx={center} cy={center} r={orbitRadius} />
-      {points.map(({ mark, label, symbol }) => (
-        <>
-          <circle class="vertex" cx={mark.x} cy={mark.y} r="2" />
-          {symbol && <text class:list={['symbol', symbolClass]} x={label.x} y={label.y}>{symbol}</text>}
-        </>
-      ))}
-      <path class="track" d={orbit.path} pathLength="100" />
+      <g data-orbit-points>
+        {points.map(({ mark, label, symbol }) => (
+          <>
+            <circle class="vertex" cx={mark.x} cy={mark.y} r="2" />
+            {symbol && <text class:list={['symbol', symbolClass]} x={label.x} y={label.y}>{symbol}</text>}
+          </>
+        ))}
+      </g>
+      <path class="track" d={orbit.path} style={{ '--orbit-length': `${orbit.length}px` }} />
       <circle class="origin" cx={orbit.origin.x} cy={orbit.origin.y} r="3" />
     </svg>
   </figure>
 </step-orbit>
 
 <script>
-  import { circularOrbit } from './circular-orbit';
+  import { updateOrbitTrack } from './circular-orbit-dom';
 
   class StepOrbit extends HTMLElement {
     connectedCallback() {
       const step = this.querySelector<HTMLSelectElement>('[data-step]');
       const color = this.querySelector<HTMLInputElement>('[data-color]');
       const figure = this.querySelector('figure');
-      const svg = this.querySelector('svg');
-      const marker = svg?.querySelector('.origin');
-      const description = svg?.querySelector('desc');
-      if (!step || !color || !figure || !svg || !marker || !description || step.onchange) return;
+      if (!step || !color || !figure || step.onchange) return;
 
       const segments = Number(this.dataset.segments);
       step.onchange = () => {
-        const orbit = circularOrbit(segments, Number(step.value));
-        const previous = svg.querySelector('path');
-        const path = previous?.cloneNode() as SVGPathElement | undefined;
-        if (!previous || !path) return;
-
-        path.setAttribute('d', orbit.path);
-        previous.replaceWith(path);
-        marker.setAttribute('cx', String(orbit.origin.x));
-        marker.setAttribute('cy', String(orbit.origin.y));
-        description.textContent = `${this.dataset.visited} ${orbit.count}/${segments}`;
+        updateOrbitTrack(this, segments, Number(step.value));
       };
 
       color.oninput = () => figure.style.setProperty('--line-color', color.value);
@@ -103,12 +93,16 @@ const visited = english ? 'Vertices visited' : 'Vértices recorridos';
   step-orbit {
     display: block;
     min-width: 0;
+    margin: 0;
   }
 
   .orbit {
+    box-sizing: border-box;
     display: grid;
     justify-items: center;
+    align-content: start;
     gap: 0.35rem;
+    height: 100%;
     margin: 0;
     padding: 0.6rem;
     border: 1px solid var(--sl-color-gray-5, #b6bcc8);
@@ -148,8 +142,8 @@ const visited = english ? 'Vertices visited' : 'Vértices recorridos';
     stroke-width: 2.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 100;
-    animation: draw-orbit 4s ease-in-out infinite;
+    stroke-dasharray: var(--orbit-length) var(--orbit-length);
+    animation: draw-orbit 4s linear infinite;
     animation-iteration-count: var(--orbit-repetitions, infinite);
   }
 
@@ -185,11 +179,11 @@ const visited = english ? 'Vertices visited' : 'Vértices recorridos';
   }
 
   @keyframes draw-orbit {
-    0% { stroke-dashoffset: 100; }
+    0% { stroke-dashoffset: var(--orbit-length); }
     62.5%, 100% { stroke-dashoffset: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .track { animation: none; }
+    .track { animation-iteration-count: var(--orbit-repetitions, 0); }
   }
 </style>
