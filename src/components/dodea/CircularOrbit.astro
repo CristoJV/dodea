@@ -1,0 +1,195 @@
+---
+import { center, circularOrbit, orbitPoint, orbitRadius } from './circular-orbit';
+
+interface Props {
+  segments: number;
+  step?: number;
+  color?: `#${string}`;
+  symbols?: readonly (string | null)[];
+  symbolClass?: string;
+  controls?: boolean;
+}
+
+const {
+  segments,
+  step = 1,
+  color = '#8b73db',
+  symbols,
+  symbolClass,
+  controls = false,
+} = Astro.props;
+
+const orbit = circularOrbit(segments, step);
+const points = Array.from({ length: segments }, (_, index) => ({
+  mark: orbitPoint(index, segments),
+  label: orbitPoint(index, segments, 82),
+  symbol: symbols?.[index],
+}));
+const selectedStep = ((step % segments) + segments) % segments || segments;
+const english = Astro.currentLocale === 'en';
+const title = english ? `Circle with ${segments} segments` : `Círculo de ${segments} segmentos`;
+const visited = english ? 'Vertices visited' : 'Vértices recorridos';
+---
+
+<step-orbit data-segments={segments} data-visited={visited}>
+  <figure class="orbit not-content" style={{ '--line-color': color }}>
+    {Astro.slots.has('caption') && <figcaption><slot name="caption" /></figcaption>}
+    {controls && (
+      <div class="controls">
+        <label>
+          {english ? 'Step' : 'Paso'}
+          <select data-step>
+            {points.map((_, index) => (
+              <option value={index + 1} selected={index + 1 === selectedStep}>{index + 1}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {english ? 'Line color' : 'Color de línea'}
+          <input type="color" value={color} data-color />
+        </label>
+      </div>
+    )}
+    <svg viewBox={`0 0 ${center * 2} ${center * 2}`} role="img" aria-label={title}>
+      <desc>{visited} {orbit.count}/{segments}</desc>
+      <circle class="guide" cx={center} cy={center} r={orbitRadius} />
+      {points.map(({ mark, label, symbol }) => (
+        <>
+          <circle class="vertex" cx={mark.x} cy={mark.y} r="2" />
+          {symbol && <text class:list={['symbol', symbolClass]} x={label.x} y={label.y}>{symbol}</text>}
+        </>
+      ))}
+      <path class="track" d={orbit.path} pathLength="100" />
+      <circle class="origin" cx={orbit.origin.x} cy={orbit.origin.y} r="3" />
+    </svg>
+  </figure>
+</step-orbit>
+
+<script>
+  import { circularOrbit } from './circular-orbit';
+
+  class StepOrbit extends HTMLElement {
+    connectedCallback() {
+      const step = this.querySelector<HTMLSelectElement>('[data-step]');
+      const color = this.querySelector<HTMLInputElement>('[data-color]');
+      const figure = this.querySelector('figure');
+      const svg = this.querySelector('svg');
+      const marker = svg?.querySelector('.origin');
+      const description = svg?.querySelector('desc');
+      if (!step || !color || !figure || !svg || !marker || !description || step.onchange) return;
+
+      const segments = Number(this.dataset.segments);
+      step.onchange = () => {
+        const orbit = circularOrbit(segments, Number(step.value));
+        const previous = svg.querySelector('path');
+        const path = previous?.cloneNode() as SVGPathElement | undefined;
+        if (!previous || !path) return;
+
+        path.setAttribute('d', orbit.path);
+        previous.replaceWith(path);
+        marker.setAttribute('cx', String(orbit.origin.x));
+        marker.setAttribute('cy', String(orbit.origin.y));
+        description.textContent = `${this.dataset.visited} ${orbit.count}/${segments}`;
+      };
+
+      color.oninput = () => figure.style.setProperty('--line-color', color.value);
+    }
+  }
+
+  if (!customElements.get('step-orbit')) customElements.define('step-orbit', StepOrbit);
+</script>
+
+<style>
+  step-orbit {
+    display: block;
+    min-width: 0;
+  }
+
+  .orbit {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.6rem;
+    border: 1px solid var(--sl-color-gray-5, #b6bcc8);
+    border-radius: 0.75rem;
+  }
+
+  figcaption {
+    text-align: center;
+    font-weight: 600;
+  }
+
+  svg {
+    display: block;
+    width: min(100%, 16rem);
+    aspect-ratio: 1;
+  }
+
+  .guide {
+    fill: none;
+    stroke: var(--sl-color-gray-5, #b6bcc8);
+  }
+
+  .vertex {
+    fill: var(--sl-color-gray-3, #656e80);
+  }
+
+  .symbol {
+    fill: var(--sl-color-white, #212631);
+    font-size: 13px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .track {
+    fill: none;
+    stroke: var(--line-color);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    animation: draw-orbit 4s ease-in-out infinite;
+    animation-iteration-count: var(--orbit-repetitions, infinite);
+  }
+
+  .origin {
+    fill: var(--line-color);
+  }
+
+  .controls,
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+
+  select,
+  input {
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
+  }
+
+  input {
+    width: 2.5rem;
+    height: 1.65rem;
+    padding: 0.15rem;
+  }
+
+  @keyframes draw-orbit {
+    0% { stroke-dashoffset: 100; }
+    62.5%, 100% { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+</style>

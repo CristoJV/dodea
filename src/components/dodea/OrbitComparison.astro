@@ -1,0 +1,119 @@
+---
+import CircularOrbit from './CircularOrbit.astro';
+import Dodea from './core.astro';
+
+const english = Astro.currentLocale === 'en';
+const stepLabel = english ? 'Step' : 'Paso';
+const dodeaNames = [
+  'Aruki', 'Do', 'Amari', 'Taro', 'Kaki', 'Mirodo',
+  'Kokiri', 'Otoro', 'Morami', 'Kando', 'Ekari', 'Aruki Zoro',
+];
+
+const systems = [
+  { segments: 10, title: english ? 'Decimal system' : 'Sistema decimal', color: '#8b73db' },
+  { segments: 12, title: english ? 'Duodecimal system' : 'Sistema duodecimal', color: '#168d83' },
+] as const;
+
+function symbolsFor(segments: 10 | 12) {
+  return Array.from({ length: segments }, (_, index) => index.toString(segments).toUpperCase());
+}
+---
+
+<div class="comparison">
+  <label class="animation-toggle">
+    <input type="checkbox" checked />
+    {english ? 'Animate diagrams' : 'Animar figuras'}
+  </label>
+
+  {systems.map(({ segments, title, color }) => (
+    <section class="base">
+      <h2>{title}</h2>
+      <div class="orbit-grid" role="group" aria-label={title} tabindex="0">
+        {symbolsFor(segments).map((_, index, symbols) => (
+          <CircularOrbit
+            segments={segments}
+            step={index + 1}
+            color={color}
+            symbols={symbols}
+            symbolClass={segments === 12 ? 'dodea' : undefined}
+          >
+            <Fragment slot="caption">
+              {segments === 12 ? (
+                <>
+                  <Dodea value={index + 1} />
+                  <span class="step-name">{dodeaNames[index]}</span>
+                </>
+              ) : `${stepLabel} ${index + 1}`}
+            </Fragment>
+          </CircularOrbit>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="base">
+    <h2>{english ? 'Try another step' : 'Prueba otro paso'}</h2>
+    <div class="explorers">
+      {systems.map(({ segments, title, color }) => (
+        <CircularOrbit
+          segments={segments}
+          color={color}
+          symbols={symbolsFor(segments)}
+          symbolClass={segments === 12 ? 'dodea' : undefined}
+          controls
+        >
+          <Fragment slot="caption">{title}</Fragment>
+        </CircularOrbit>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  .comparison:has(.animation-toggle input:not(:checked)) {
+    --orbit-repetitions: 0;
+  }
+
+  .animation-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    font-weight: 500;
+  }
+
+  .animation-toggle input {
+    accent-color: var(--sl-color-accent);
+  }
+
+  .base {
+    margin-block-start: 2rem;
+  }
+
+  .orbit-grid,
+  .explorers {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .orbit-grid {
+    grid-template-columns: repeat(5, minmax(7.25rem, 1fr));
+    overflow-x: auto;
+    padding-block-end: 0.4rem;
+  }
+
+  .orbit-grid:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+
+  .step-name {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .explorers {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+</style>
