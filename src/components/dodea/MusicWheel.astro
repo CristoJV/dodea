@@ -1,0 +1,132 @@
+---
+import SymbolWheel from './SymbolWheel.astro';
+
+const english = Astro.currentLocale === 'en';
+const pitchNames = english
+  ? ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
+  : ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+const notes = pitchNames.map((name) => `${name}4`);
+const upperNote = `${pitchNames[0]}5`;
+const label = english ? 'Chromatic wheel' : 'Rueda cromática';
+const audioError = english ? 'Audio is unavailable in this browser.' : 'El audio no está disponible en este navegador.';
+---
+
+<music-wheel class="not-content" data-notes={JSON.stringify([...notes, upperNote])} data-audio-error={audioError}>
+  <div class="stage">
+    <SymbolWheel label={label} buttonLabels={notes} />
+    <output class="note" aria-atomic="true"></output>
+  </div>
+  <button class="octave" type="button" value={notes.length}>
+    {upperNote} · {english ? 'Upper octave' : 'Octava superior'}
+  </button>
+  <p class="audio-status" role="status"></p>
+</music-wheel>
+
+<script>
+  let audio: AudioContext | undefined;
+
+  function playNote(context: AudioContext, semitones: number) {
+    const now = context.currentTime;
+    const tone = context.createOscillator();
+    const volume = context.createGain();
+
+    tone.frequency.value = 440 * 2 ** ((semitones - 9) / 12);
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(0.16, now + 0.015);
+    volume.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    tone.connect(volume).connect(context.destination);
+    tone.start(now);
+    tone.stop(now + 0.46);
+    tone.onended = () => {
+      tone.disconnect();
+      volume.disconnect();
+    };
+  }
+
+  class MusicWheel extends HTMLElement {
+    connectedCallback() {
+      const note = this.querySelector('output');
+      const audioStatus = this.querySelector('.audio-status');
+      if (!note || !audioStatus || !this.dataset.notes || this.onclick) return;
+
+      const notes: string[] = JSON.parse(this.dataset.notes);
+      let selected: HTMLButtonElement | undefined;
+      this.onclick = async ({ target }) => {
+        if (!(target instanceof HTMLButtonElement)) return;
+
+        const semitones = Number(target.value);
+        selected?.removeAttribute('aria-current');
+        selected = target;
+        selected.setAttribute('aria-current', 'true');
+        note.value = notes[semitones];
+        audioStatus.textContent = '';
+
+        try {
+          audio ??= new AudioContext();
+          if (audio.state !== 'running') await audio.resume();
+          if (selected === target) playNote(audio, semitones);
+        } catch {
+          audioStatus.textContent = this.dataset.audioError ?? '';
+        }
+      };
+    }
+  }
+
+  if (!customElements.get('music-wheel')) customElements.define('music-wheel', MusicWheel);
+</script>
+
+<style>
+  music-wheel {
+    display: grid;
+    justify-items: center;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    width: min(100%, 34rem);
+  }
+
+  .stage > :global(.wheel),
+  .note {
+    grid-area: 1 / 1;
+  }
+
+  .note {
+    z-index: 1;
+    font-size: clamp(0.9rem, 6cqi, 2rem);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .octave {
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .octave:hover,
+  .octave[aria-current='true'] {
+    background: var(--sl-color-accent-low);
+    border-color: var(--sl-color-accent-high);
+  }
+
+  .octave:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 0.2rem;
+  }
+
+  .audio-status {
+    margin: 0;
+  }
+
+  .audio-status:not(:empty) {
+    margin-top: 0.5rem;
+  }
+</style>

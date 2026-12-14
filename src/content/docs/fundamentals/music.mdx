@@ -1,0 +1,15 @@
+---
+title: La octava en la rueda de Dodea
+description: Escucha los doce semitonos de una octava con la rueda de Dodea.
+sidebar:
+    order: 4
+---
+
+import Dodea from '../../../components/dodea/core.astro';
+import MusicWheel from '../../../components/dodea/MusicWheel.astro';
+
+En el **temperamento igual**, la octava se divide en doce pasos iguales llamados **semitonos**. Los doce símbolos de Dodea indican cuántos semitonos has subido desde Do4 (el do central). El círculo <Dodea value={0} /> marca el inicio y el símbolo <Dodea value={2} /> marca Re4, dos semitonos más arriba.
+
+Pulsa los sectores en sentido horario desde arriba y termina con **Do5**. Así completas la vuelta de doce semitonos, <Dodea value={12} /> en base doce, y vuelves a oír un do al doble de frecuencia.
+
+<MusicWheel />

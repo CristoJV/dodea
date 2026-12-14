@@ -1,0 +1,15 @@
+---
+title: The octave on the Dodea wheel
+description: Hear the twelve semitones of an octave on the Dodea wheel.
+sidebar:
+    order: 4
+---
+
+import Dodea from '../../../../components/dodea/core.astro';
+import MusicWheel from '../../../../components/dodea/MusicWheel.astro';
+
+In **equal temperament**, an octave is divided into twelve equal steps called **semitones**. The twelve Dodea symbols count how many semitones you have moved up from C4 (middle C). The circle <Dodea value={0} /> marks the start, and the symbol <Dodea value={2} /> marks D4, two semitones higher.
+
+Press the sectors clockwise from the top and finish with **C5**. This completes the turn of twelve semitones, written <Dodea value={12} /> in base twelve, and brings you back to C at twice the frequency.
+
+<MusicWheel />
